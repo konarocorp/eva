@@ -1,4 +1,4 @@
-VERSION = '0.261128'
+VERSION = '0.261129'
 
 SECOND      = 1.0
 MINUTE      = SECOND * 60
@@ -1020,7 +1020,7 @@ class _metaclass_CPU(type):
         minimum = 0.0
         ret     = minimum
 
-        if content is not False and content.isdigit():
+        if content is not False and cls._is_digit(content):
             ret = int(content) / divisor
             ret = max(ret, minimum)
 
@@ -1094,7 +1094,7 @@ class _metaclass_CPU(type):
         for path in sensors:
             content = read_text_file(path, chomp=True)
 
-            if content is not False and content.isdigit():
+            if content is not False and cls._is_digit(content):
                 temperature = int(content) / divisor
 
                 temperatures.append(temperature)
@@ -1186,18 +1186,24 @@ class _metaclass_CPU(type):
             pathf_package = normalize_path(pathd_topology, fname_package)
 
             if (core := read_text_file(pathf_core, chomp=True)) is not False:
-                if core.isdigit():
+                if cls._is_digit(core):
                     ret.core = int(core)
 
             if (die := read_text_file(pathf_die, chomp=True)) is not False:
-                if die.isdigit():
+                if cls._is_digit(die):
                     ret.die = int(die)
 
             if (package := read_text_file(pathf_package, chomp=True)) is not False:
-                if package.isdigit():
+                if cls._is_digit(package):
                     ret.package = int(package)
 
         return ret
+
+
+    def _is_digit(cls, value, /):
+        value = str(value)
+
+        return value.isascii() and value.isdigit()
 
 
     def _normalize_if_thread(cls, thread, /):
@@ -1322,9 +1328,9 @@ class _metaclass_CPU(type):
                     if sep_range in field:
                         first, last = field.split(sep_range, maxsplit=1)
 
-                        if first.isdigit() and last.isdigit():
+                        if cls._is_digit(first) and cls._is_digit(last):
                             ret += range(int(first), int(last) + 1)
-                    elif field.isdigit():
+                    elif cls._is_digit(field):
                         ret.append(int(field))
 
         ret = set(ret)
