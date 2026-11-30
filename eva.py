@@ -1,4 +1,4 @@
-VERSION = '0.261129'
+VERSION = '0.261130'
 
 SECOND      = 1.0
 MINUTE      = SECOND * 60
@@ -1022,7 +1022,6 @@ class _metaclass_CPU(type):
 
         if content is not False and cls._is_digit(content):
             ret = int(content) / divisor
-            ret = max(ret, minimum)
 
         return ret
 
