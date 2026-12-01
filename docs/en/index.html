@@ -804,7 +804,7 @@ for address in ('192.0.2.123', '2001:db8::1234'):
 
 <p>It normalizes a path by resolving "." and ".." and by removing redundant separators.</p>
 
-<p>The positional parameters are the parts of the path to normalize. They are expected to be <var>str</var>, path-like objects, or even <var>bytes</var> (in that case they are converted to <var>str</var> using <var>surrogateescape</var> as the error handler). At least one is required. Only the first one can be an absolute path. The rest, if any, are treated as relative paths to join. None of these values can be empty or contain a null value.</p>
+<p>The positional parameters are the parts of the path to normalize. They are expected to be <var>str</var>, path-like objects, or even <var>bytes</var> (in that case they are converted to <var>str</var> by <var>os.fsdecode()</var>, which uses <var>surrogateescape</var> as the error handler). At least one is required. Only the first one can be an absolute path. The rest, if any, are treated as relative paths to join. None of these values can be empty or contain a null value.</p>
 
 <p>If the <var>absolute</var> parameter is set to <var>True</var>, the result is normalized as an absolute path.</p>
 
