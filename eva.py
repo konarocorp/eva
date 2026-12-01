@@ -1,4 +1,4 @@
-VERSION = '0.261130'
+VERSION = '0.261201'
 
 SECOND      = 1.0
 MINUTE      = SECOND * 60
@@ -2204,7 +2204,9 @@ class _metaclass_Spinner(type):
                 if spinner in cls._active_spinners:
                     cls._active_spinners.remove(spinner)
 
-                spinner._ticker.reset()
+                with spinner._instance_lock:
+                    spinner._ticker.reset()
+
                 cls._active_spinners.append(spinner)
                 cls._start_engine()
 
