@@ -1295,7 +1295,7 @@ while True:
 
 <p>This class implements an inter-process locking mechanism based on a given resource, so that only one instance can acquire it (the first one that succeeds) and then claim ownership of it.</p>
 
-<p>Its most common use is to prevent two or more processes of the same daemon from running at the same time. Otherwise it would be redundant and even harmful. The other processes, since they cannot acquire the resource, understand that they have no right to run their role.</p>
+<p>Its most common use is to prevent two or more processes of the same daemon from running at the same time. Otherwise it would be redundant and even harmful. Processes that cannot acquire the resource should not proceed with their task.</p>
 
 <p>Typically this mechanism is based on an operating-system lock on a given file: the lock is acquired, kept for as long as needed, and then released. This class implements exactly this idea by using a lock of type <var>fcntl.flock</var>.</p>
 
