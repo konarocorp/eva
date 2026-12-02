@@ -1,4 +1,4 @@
-VERSION = '0.261201'
+VERSION = '0.261202'
 
 SECOND      = 1.0
 MINUTE      = SECOND * 60
@@ -2349,7 +2349,8 @@ class Spinner(metaclass=_metaclass_Spinner):
     def _fset_interval(self, value, /):
         with self._instance_lock:
             self._interval = normalize_float(value, minimum=0.0)
-            self._ticker   = Chrono(timeout=self.interval)
+
+            self._ticker.reset(timeout=self.interval)
 
 
     def _fset_message(self, value, /):
@@ -2394,6 +2395,7 @@ class Spinner(metaclass=_metaclass_Spinner):
         cls                 = self.__class__
         self._animation     = N()
         self._instance_lock = M.threading.RLock()
+        self._ticker        = Chrono()
         self.colors         = cls._default_colors  if colors  is None else colors
         self.glyphs         = cls._default_glyphs  if glyphs  is None else glyphs
         self.message        = cls._default_message if message is None else message
