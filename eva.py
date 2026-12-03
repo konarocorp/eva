@@ -1,4 +1,4 @@
-VERSION = '0.261202'
+VERSION = '0.261203'
 
 SECOND      = 1.0
 MINUTE      = SECOND * 60
@@ -286,17 +286,16 @@ def dir_is_empty(path, /):
 
 
 def get_interfaces(*, down=True, loopback=True, up=True):
-    dots             = ('.', '..')
     down             = bool(down)
     fstr_pathf_flags = '/sys/class/net/{}/flags'
+    interfaces       = []
     loopback         = bool(loopback)
-    regex            = f'^0x[0-9A-Fa-f]+$'
+    regex            = r'\A0x[0-9A-Fa-f]+\Z'
     ret              = []
     up               = bool(up)
 
-    interfaces = [ i[1] for i in M.socket.if_nameindex() ]
-    interfaces = [ i for i in interfaces if i not in dots ]
-    interfaces = [ i for i in interfaces if M.os.path.sep not in i ]
+    with M.contextlib.suppress(OSError):
+        interfaces = [ i[1] for i in M.socket.if_nameindex() ]
 
     for interface in interfaces:
         path    = fstr_pathf_flags.format(interface)
@@ -318,7 +317,6 @@ def get_interfaces(*, down=True, loopback=True, up=True):
 
         ret.append(interface)
 
-    ret = set(ret)
     ret = sorted(ret)
     ret = tuple(ret)
 
