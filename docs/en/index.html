@@ -1384,7 +1384,7 @@ with eva.Latch(path) as l1:
 
 <p>Direct instantiation of this class is not required. Each type has its own subclass: <var>Alert</var>, <var>Debug</var>, <var>Error</var>, <var>Fatal</var>, <var>Info</var> and <var>Okay</var>. These subclasses inherit from the main class and fix the <var>kind</var> argument. Nothing else.</p>
 
-<p>To emit a message, the instance must be called as a function, since it implements the <var>__call__</var> dunder. The message to emit is simply its first parameter. Since the message is a <var>str</var>, it can be formatted by interpolating the other parameters (if any) using f-strings. If there are no parameters other than the message, it is emitted as is. It is allowed to omit the message and call the instance with no parameters, in which case an empty message is emitted. The return value of each call is a boolean that tells whether the message could be written to the file set by <var>path</var>, or <var>True</var> if <var>path</var> is disabled.</p>
+<p>To emit a message, the instance must be called as a function, since it implements the <var>__call__</var> dunder. The message to emit is simply its first parameter. Since the message is a <var>str</var>, it can be formatted by interpolating the other parameters (if any) using <var>str.format</var>. If there are no parameters other than the message, it is emitted as is. It is allowed to omit the message and call the instance with no parameters, in which case an empty message is emitted. The return value of each call is a boolean that tells whether the message could be written to the file set by <var>path</var>, or <var>True</var> if <var>path</var> is disabled.</p>
 </section>
 
 <section>
