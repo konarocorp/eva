@@ -1,4 +1,4 @@
-VERSION = '0.261203'
+VERSION = '0.261204'
 
 SECOND      = 1.0
 MINUTE      = SECOND * 60
@@ -1523,10 +1523,10 @@ class Latch:
 
                 address_first = int(M.ipaddress.IPv4Address('127.0.0.2'))
                 address_last  = int(M.ipaddress.IPv4Address('127.255.255.254'))
-                address_seed  = M.hashlib.blake2s(seed).digest()
+                address_seed  = M.hashlib.blake2s(seed, usedforsecurity=False).digest()
                 port_first    = 1024
                 port_last     = 65535
-                port_seed     = M.hashlib.md5(seed).digest()
+                port_seed     = M.hashlib.md5(seed, usedforsecurity=False).digest()
 
                 address  = M.random.Random(address_seed).randint(address_first, address_last)
                 address  = M.ipaddress.IPv4Address(address).compressed
