@@ -1,4 +1,4 @@
-VERSION = '0.261204'
+VERSION = '0.261205'
 
 SECOND      = 1.0
 MINUTE      = SECOND * 60
@@ -147,6 +147,7 @@ def _ping(address, family, /, *, retries=None, timeout=None):
 
 
 def _put_content_to_file(path, content, /, *, eol, exclusive, lock, overwrite):
+    content   = _to_bytes(content)
     eol       = bool(eol)
     exclusive = bool(exclusive)
     lock      = bool(lock)
@@ -154,13 +155,6 @@ def _put_content_to_file(path, content, /, *, eol, exclusive, lock, overwrite):
     overwrite = bool(overwrite)
     path      = normalize_path(path)
     ret       = False
-
-    try:
-        content = memoryview(content)
-    except TypeError:
-        content = str(content).encode()
-    else:
-        content = bytes(content)
 
     if eol:
         content += M.os.linesep.encode()
@@ -178,6 +172,21 @@ def _put_content_to_file(path, content, /, *, eol, exclusive, lock, overwrite):
             ret = True
 
     return ret
+
+
+
+
+def _to_bytes(value, /):
+    try:
+        value = memoryview(value)
+    except TypeError:
+        value = str(value)
+        value = M.re.sub(r'[\uD800-\uDFFF]', '\uFFFD', value)
+        value = value.encode()
+    else:
+        value = bytes(value)
+
+    return value
 
 
 
@@ -698,12 +707,7 @@ def randomize_ip(address, /, *, network=False, seed=None):
             last = last - margin # broadcast
 
     if seed is not None:
-        try:
-            seed = memoryview(seed)
-        except TypeError:
-            seed = str(seed).encode()
-        else:
-            seed = bytes(seed)
+        seed = _to_bytes(seed)
 
     host = M.random.Random(seed).randint(first, last)
     ret  = M.ipaddress.ip_address(host)
@@ -796,21 +800,14 @@ def run(command, /, *, binary=False, cwd=None, stdin=None, timeout=None, zen=Tru
     stdout    = bytes()
     zen       = bool(zen)
 
-
     if cwd is not None:
         cwd = normalize_path(cwd, absolute=True)
 
     if stdin is not None:
-        try:
-            stdin = memoryview(stdin)
-        except TypeError:
-            stdin = str(stdin).encode()
-        else:
-            stdin = bytes(stdin)
+        stdin = _to_bytes(stdin)
 
     if timeout is not None:
         timeout = normalize_float(timeout, minimum=0.0)
-
 
     options['cwd']     = cwd
     options['input']   = stdin
@@ -830,7 +827,6 @@ def run(command, /, *, binary=False, cwd=None, stdin=None, timeout=None, zen=Tru
         if not zen:
             stderr = result.stderr
             stdout = result.stdout
-
 
     ret.code      = code
     ret.exception = exception
@@ -1519,7 +1515,7 @@ class Latch:
     def _enable_socket(self, /):
         with self._instance_lock:
             if self.socket and not self.status:
-                seed = self.path.encode()
+                seed = M.os.fsencode(self.path)
 
                 address_first = int(M.ipaddress.IPv4Address('127.0.0.2'))
                 address_last  = int(M.ipaddress.IPv4Address('127.255.255.254'))

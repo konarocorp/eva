@@ -398,7 +398,7 @@ print(logger.type)
 
 <p>The <var>path</var> parameter is the path of the file to read or write.</p>
 
-<p>The <var>append_file</var> and <var>write_file</var> functions are used to write data. Both create the file if it does not exist. The <var>content</var> value must be <var>bytes</var> or <var>str</var>.</p>
+<p>The <var>append_file</var> and <var>write_file</var> functions are used to write data. Both create the file if it does not exist. The <var>content</var> value must be <var>bytes</var> or <var>str</var>. If it is a <var>str</var>, it is encoded as UTF-8 with surrogate code points replaced by <var>\uFFFD</var>.</p>
 
 <p>The <var>append_file</var> function adds new content to the file, with a newline at the end if the <var>eol</var> parameter is <var>True</var>.</p>
 
@@ -816,7 +816,7 @@ for address in ('192.0.2.123', '2001:db8::1234'):
 
 <p>A <var>ValueError</var> exception is raised if the path is considered invalid for any reason.</p>
 
-<p>The function returns the normalized path as a <var>str</var> based on the given parameters.</p>
+<p>The function returns the normalized path as a <var>str</var> based on the given parameters. Since bytes are decoded with <var>surrogateescape</var>, the result may contain surrogate code points and is not guaranteed to be UTF-8 encodable.</p>
 
 <pre><code>
 import eva, os
