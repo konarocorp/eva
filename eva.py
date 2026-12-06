@@ -1,4 +1,4 @@
-VERSION = '0.261205'
+VERSION = '0.261206'
 
 SECOND      = 1.0
 MINUTE      = SECOND * 60
@@ -1410,26 +1410,24 @@ class CPU(metaclass=_metaclass_CPU):
 
 
 class Latch:
-    def _fget_path(self, /):
+    @property
+    def path(self, /):
         return self._path
 
 
-    def _fget_pid(self, /):
+    @property
+    def pid(self, /):
         return self._pid
 
 
-    def _fget_socket(self, /):
+    @property
+    def socket(self, /):
         return self._socket
 
 
-    def _fget_status(self, /):
+    @property
+    def status(self, /):
         return bool(self._endpoint) if self.socket else bool(self._fd)
-
-
-    path   = property(fget=_fget_path)
-    pid    = property(fget=_fget_pid)
-    socket = property(fget=_fget_socket)
-    status = property(fget=_fget_status)
 
 
     def __enter__(self, /):
@@ -1491,15 +1489,15 @@ class Latch:
                 with M.contextlib.suppress(OSError):
                     fd = open(self.path, mode='at')
 
-                    previous = M.os.fstat(fd.fileno())
-                    previous = (previous.st_dev, previous.st_ino)
+                    before = M.os.fstat(fd.fileno())
+                    before = (before.st_dev, before.st_ino)
 
                     M.fcntl.flock(fd, M.fcntl.LOCK_EX | M.fcntl.LOCK_NB)
 
-                    current = M.os.lstat(self.path)
-                    current = (current.st_dev, current.st_ino)
+                    after = M.os.lstat(self.path)
+                    after = (after.st_dev, after.st_ino)
 
-                    if previous == current:
+                    if before == after:
                         fd.truncate(0)
                         fd.write(content)
                         fd.flush()
@@ -1519,10 +1517,10 @@ class Latch:
 
                 address_first = int(M.ipaddress.IPv4Address('127.0.0.2'))
                 address_last  = int(M.ipaddress.IPv4Address('127.255.255.254'))
-                address_seed  = M.hashlib.blake2s(seed, usedforsecurity=False).digest()
+                address_seed  = M.hashlib.blake2b(seed, person=b'address', usedforsecurity=False).digest()
                 port_first    = 1024
                 port_last     = 65535
-                port_seed     = M.hashlib.md5(seed, usedforsecurity=False).digest()
+                port_seed     = M.hashlib.blake2b(seed, person=b'port', usedforsecurity=False).digest()
 
                 address  = M.random.Random(address_seed).randint(address_first, address_last)
                 address  = M.ipaddress.IPv4Address(address).compressed
@@ -1533,6 +1531,10 @@ class Latch:
                 with M.contextlib.suppress(OSError):
                     endpoint.bind(where)
                     self._endpoint = endpoint
+
+                if not self._endpoint:
+                    with M.contextlib.suppress(OSError):
+                        endpoint.close()
 
 
     def off(self, /):
