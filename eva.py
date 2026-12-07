@@ -1,4 +1,4 @@
-VERSION = '0.261206'
+VERSION = '0.261207'
 
 SECOND      = 1.0
 MINUTE      = SECOND * 60
@@ -18,12 +18,12 @@ EIB  = PIB  * 1024
 
 
 
-def _module_namespace_builder_closure():
+def _module_namespace_builder():
     import importlib
     import re
     import weakref
 
-    ban       = re.compile(r'^(.*\..*|__.+__)$')
+    ban       = re.compile(r'\A(.*\..*|__.+__)\Z', re.DOTALL)
     modules   = weakref.WeakKeyDictionary()
     separator = '.'
     whitelist = set()
@@ -74,18 +74,19 @@ def _module_namespace_builder_closure():
                 proxy     = type(label, bases, body)
                 ret       = proxy(*arguments)
 
-                setattr(self, name, ret)
-
-                return ret
+                return self.__dict__.setdefault(name, ret)
             else:
                 raise AttributeError
 
     return _module_namespace_builder_Class()
 
 
-
-
-M = _module_namespace_builder_closure()
+# "M" dynamically loads modules and exposes them through a hierarchical
+# namespace. Thus, the global namespace is not filled with names that may
+# collide with others, and modules are loaded only when they are needed.
+# "N" is a short alias for "M.types.SimpleNamespace".
+# Both are private, not part of the public API.
+M = _module_namespace_builder()
 N = M.types.SimpleNamespace
 
 
