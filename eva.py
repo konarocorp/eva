@@ -1,4 +1,4 @@
-VERSION = '0.261207'
+VERSION = '0.261208'
 
 SECOND      = 1.0
 MINUTE      = SECOND * 60
@@ -1060,6 +1060,12 @@ class _metaclass_CPU(type):
                             curr.load = clamp(curr.load, minimum=0.0, maximum=100.0)
                         except ZeroDivisionError:
                             curr.load = prev.load
+
+                        # In some circumstances the divisor can be negative. If
+                        # the numerator is also zero, the load calculation can
+                        # produce negative zero: "-0.0". It is then normalized
+                        # to "0.0".
+                        curr.load = curr.load + 0.0
 
                 with cls._lock:
                     cls._chrono.reset()
