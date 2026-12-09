@@ -620,7 +620,7 @@ print(eva.ip_in_network(address, network))
 
 <p>The <var>is_ip_ipv4</var> and <var>is_ip_ipv6</var> functions are simple wrappers with the protocol parameters fixed.</p>
 
-<p>It returns <var>True</var> if the value is accepted as a valid IP, or <var>False</var> otherwise.</p>
+<p>They return <var>True</var> if the value is accepted as a valid IP, or <var>False</var> otherwise.</p>
 
 <pre><code>
 import eva
@@ -716,7 +716,7 @@ thread.join()
 
 <p>A <var>ValueError</var> exception is raised if normalization fails. For example, if any parameter is NaN, or if <var>minimum</var> is greater than <var>maximum</var>.</p>
 
-<p>The function returns the normalized value based on the given parameters.</p>
+<p>They return the normalized value based on the given parameters.</p>
 
 <pre><code>
 import eva
@@ -904,7 +904,7 @@ print(eva.path_is_file('/bin/ls', follow=False))
 
 <p>Values such as zero retries or a zero second timeout are allowed. An infinite timeout is also allowed, because the <var>ping</var> command supports it.</p>
 
-<p>The function returns <var>True</var> if the request succeeds, or <var>False</var> otherwise. It also returns <var>False</var> if it fails because the <var>ping</var> command is not available or did not run correctly (it is present on most Linux systems and supports the same parameters).</p>
+<p>They return <var>True</var> if the request succeeds, or <var>False</var> otherwise. They also return <var>False</var> if they fail because the <var>ping</var> command is not available or did not run correctly (it is present on most Linux systems and supports the same parameters).</p>
 
 <pre><code>
 import eva
@@ -1002,7 +1002,7 @@ print(eva.randomize_ip(address, seed=b'foo'))
 
 <p>The <var>resolve_dns_ipv4</var> and <var>resolve_dns_ipv6</var> functions are simple wrappers with the protocol parameters fixed.</p>
 
-<p>The function returns a tuple with the resolved IPs, or, if zen mode is enabled, a <var>str</var> containing the first IP. If <var>domain</var> cannot be resolved, it returns an empty tuple, or <var>False</var> in zen mode. The result can be evaluated in a boolean context, because an empty tuple is falsy, whereas a <var>str</var> containing an IP is truthy.</p>
+<p>They return a tuple with the resolved IPs, or, if zen mode is enabled, a <var>str</var> containing the first IP. If <var>domain</var> cannot be resolved, they return an empty tuple, or <var>False</var> in zen mode. The result can be evaluated in a boolean context, because an empty tuple is falsy, whereas a <var>str</var> containing an IP is truthy.</p>
 
 <pre><code>
 import eva
