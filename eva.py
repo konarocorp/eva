@@ -1,4 +1,4 @@
-VERSION = '0.261208'
+VERSION = '0.261209'
 
 SECOND      = 1.0
 MINUTE      = SECOND * 60
@@ -416,13 +416,13 @@ def is_ip(address, /, *, host=False, ipv4=True, ipv6=True, network=False):
 
 
 
-def is_ipv4(address, /, **kwargs):
+def is_ip_ipv4(address, /, **kwargs):
     return is_ip(address, ipv4=True, ipv6=False, **kwargs)
 
 
 
 
-def is_ipv6(address, /, **kwargs):
+def is_ip_ipv6(address, /, **kwargs):
     return is_ip(address, ipv4=False, ipv6=True, **kwargs)
 
 

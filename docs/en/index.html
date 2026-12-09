@@ -101,8 +101,8 @@
             <li><a href="#fnc-ip_in_network">ip_in_network</a></li>
 
             <li><a href="#fnc-is_ip">is_ip</a>,
-            <a href="#fnc-is_ipv4">is_ipv4</a>,
-            <a href="#fnc-is_ipv6">is_ipv6</a></li>
+            <a href="#fnc-is_ip_ipv4">is_ip_ipv4</a>,
+            <a href="#fnc-is_ip_ipv6">is_ip_ipv6</a></li>
 
             <li><a href="#fnc-is_pid">is_pid</a></li>
 
@@ -605,8 +605,8 @@ print(eva.ip_in_network(address, network))
 <article>
 <section>
 <h4 id="fnc-is_ip">is_ip(address, /, *, host=False, ipv4=True, ipv6=True, network=False)</h4>
-<h4 id="fnc-is_ipv4">is_ipv4(address, /, *, host=False, network=False)</h4>
-<h4 id="fnc-is_ipv6">is_ipv6(address, /, *, host=False, network=False)</h4>
+<h4 id="fnc-is_ip_ipv4">is_ip_ipv4(address, /, *, host=False, network=False)</h4>
+<h4 id="fnc-is_ip_ipv6">is_ip_ipv6(address, /, *, host=False, network=False)</h4>
 
 <p>They check whether the value of <var>address</var> can be treated as a valid IP address.</p>
 
@@ -618,7 +618,7 @@ print(eva.ip_in_network(address, network))
 
 <p>The <var>ipv4</var> and <var>ipv6</var> parameters enable the protocols to test when they are <var>True</var>. The value must be valid for at least one of them. It is allowed to disable both protocols.</p>
 
-<p>The <var>is_ipv4</var> and <var>is_ipv6</var> functions are simple wrappers with the protocol parameters fixed.</p>
+<p>The <var>is_ip_ipv4</var> and <var>is_ip_ipv6</var> functions are simple wrappers with the protocol parameters fixed.</p>
 
 <p>It returns <var>True</var> if the value is accepted as a valid IP, or <var>False</var> otherwise.</p>
 
@@ -630,11 +630,11 @@ print(eva.is_ip('192.0.2.123/32'))
 print(eva.is_ip('192.0.2.0/24', network=True))
 print(eva.is_ip('192.0.2.123', host=True, network=True))
 print(eva.is_ip('2001:db8::1234'))
-print(eva.is_ipv6('2001:db8::1234'))
+print(eva.is_ip_ipv6('2001:db8::1234'))
 
 print(eva.is_ip('192.0.2.123/32', host=True))
 print(eva.is_ip('192.0.2.123/24', network=True))
-print(eva.is_ipv4('2001:db8::1234'))
+print(eva.is_ip_ipv4('2001:db8::1234'))
 </code></pre>
 </section>
 </article>
